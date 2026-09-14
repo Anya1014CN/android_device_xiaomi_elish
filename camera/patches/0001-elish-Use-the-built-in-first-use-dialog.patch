@@ -1,0 +1,25 @@
+From 2a00a72382d575212280e075fbcdca2ba7279fbd Mon Sep 17 00:00:00 2001
+From: Flicker372 <flicker372@outlook.com>
+Date: Tue, 15 Sep 2026 00:44:32 +0800
+Subject: [PATCH] elish: skip Security Center CTA dialog to fix
+ first-launch crash
+
+[Anya1014]: Use the elish first-use hint branch and obfuscated method names.
+
+---
+ smali/com/android/camera/Camera.smali | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/smali/com/android/camera/Camera.smali b/smali/com/android/camera/Camera.smali
+--- a/smali/com/android/camera/Camera.smali
++++ b/smali/com/android/camera/Camera.smali
+@@ -2914,8 +2914,4 @@
+     .line 1
+-    invoke-static {}, LOooO0O0/OooO0Oo/OooO00o/OooO0O0;->OooO0oO()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_2
++    goto :cond_2
+
+     invoke-static {}, LOooO0O0/OooO0Oo/OooO00o/OooO00o;->o0OO()LOooO0O0/OooO0Oo/OooO00o/OooO00o;
