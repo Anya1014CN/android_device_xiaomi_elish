@@ -30,6 +30,7 @@ TARGET_SCREEN_WIDTH := 1600
 PRODUCT_PACKAGES += \
     libMegviiFacepp-0.5.2 \
     libcamera_dirty_shim \
+    libgui_camera_shim \
     libmegface \
     libpiex_shim
 

@@ -8,3 +8,9 @@ cc_library_shared {
     compile_multilib: "64",
     vendor: true,
 }
+
+cc_library_shared {
+    name: "libgui_camera_shim",
+    srcs: ["libgui_camera_shim.c"],
+    compile_multilib: "64",
+}
