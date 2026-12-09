@@ -1,0 +1,14 @@
+[
+  {
+    "repository": "Anya1014CN/android_device_xiaomi_sm8250-common",
+    "target_path": "device/xiaomi/sm8250-common",
+    "remote": "github-non-los",
+    "branch": "cnb"
+  },
+  {
+    "repository": "web1n/proprietary_vendor_xiaomi_elish",
+    "target_path": "vendor/xiaomi/elish",
+    "remote": "github-non-los",
+    "branch": "lineage-24.0"
+  }
+]
