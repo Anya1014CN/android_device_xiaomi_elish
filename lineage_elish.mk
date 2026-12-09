@@ -8,13 +8,17 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 
-# Inherit some common Lineage stuff.
+# Inherit Evolution X tablet configuration.
 $(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
 PRODUCT_CHARACTERISTICS := tablet
 
 # Inherit from elish device
 $(call inherit-product, device/xiaomi/elish/device.mk)
+
+# Evolution X
+TARGET_DISABLE_EPPE := true
+TARGET_SUPPORTS_QUICK_TAP := false
 
 PRODUCT_NAME := lineage_elish
 PRODUCT_DEVICE := elish
