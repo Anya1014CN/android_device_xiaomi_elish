@@ -49,11 +49,6 @@ Return<bool> Peripherals::isKeyboardEnabled() {
 }
 
 Return<bool> Peripherals::setKeyboardEnable(bool enable) {
-    if (mKeyboardEnabled == enable) {
-        LOG(INFO) << "Keyboard already in desired state.";
-        return true;
-    }
-
     std::ofstream file(KEYBOARD_STATUS_PATH);
     if (!file.is_open()) {
         LOG(ERROR) << "Failed to open " << KEYBOARD_STATUS_PATH;
