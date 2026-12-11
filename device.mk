@@ -67,7 +67,8 @@ PRODUCT_PACKAGES += \
     NetworkStackOverlayMIUI \
     SettingsOverlayElish \
     SettingsProviderOverlayElish \
-    SystemUIOverlayElish
+    SystemUIOverlayElish \
+    WifiResourcesOverlayElish
 
 # Permissions
 PRODUCT_COPY_FILES += \
