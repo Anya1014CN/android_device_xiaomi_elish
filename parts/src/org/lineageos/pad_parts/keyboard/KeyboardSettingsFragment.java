@@ -41,6 +41,6 @@ public class KeyboardSettingsFragment extends SettingsBasePreferenceFragment imp
 
     @Override
     public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-        KeyboardUtils.checkKeyboardService(getContext());
+        SettingsUtils.setSettingEnabled(getContext(), SettingsUtils.KEYBOARD_ENABLE, isChecked);
     }
 }
