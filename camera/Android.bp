@@ -1,0 +1,10 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libcamera_dirty_shim",
+    srcs: ["libcamera_dirty_shim.cpp"],
+    compile_multilib: "64",
+    vendor: true,
+}
