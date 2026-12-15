@@ -72,6 +72,7 @@ PRODUCT_PACKAGES += \
 
 # Permissions
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/permissions/elish_no_mobile_data.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/elish_no_mobile_data.xml \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
 
 # Shipping API level
