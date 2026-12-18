@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<overrides>
+    <!-- OVERRIDE_RESPECT_REQUESTED_ORIENTATION. MiuiCamera rotates its own controls. -->
+    <change-overrides changeId="236283604">
+        <validated>
+            <override-value packageName="com.android.camera" enabled="true" />
+        </validated>
+    </change-overrides>
+</overrides>
