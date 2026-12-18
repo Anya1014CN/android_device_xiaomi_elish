@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<manifest>
+    <project name="Anya1014CN/proprietary_vendor_xiaomi_elish"
+             path="vendor/xiaomi/elish"
+             remote="github"
+             revision="refs/heads/lineage-24.0" />
+</manifest>
