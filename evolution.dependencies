@@ -6,9 +6,9 @@
     "branch": "cnb"
   },
   {
-    "repository": "web1n/proprietary_vendor_xiaomi_elish",
+    "repository": "Anya1014CN/proprietary_vendor_xiaomi_elish",
     "target_path": "vendor/xiaomi/elish",
     "remote": "github-non-los",
-    "branch": "lineage-24.0"
+    "branch": "cnb"
   }
 ]
