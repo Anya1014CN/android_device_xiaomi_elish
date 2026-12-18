@@ -27,6 +27,9 @@ TARGET_SCREEN_HEIGHT := 2560
 TARGET_SCREEN_WIDTH := 1600
 
 # Camera
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/camera/compat_framework_overrides.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/appcompat/compat_framework_overrides.xml
+
 PRODUCT_PACKAGES += \
     libMegviiFacepp-0.5.2 \
     libcamera_dirty_shim \
