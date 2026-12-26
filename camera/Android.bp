@@ -11,6 +11,9 @@ cc_library_shared {
 
 cc_library_shared {
     name: "libgui_camera_shim",
-    srcs: ["libgui_camera_shim.c"],
+    srcs: [
+        "libgui_camera_shim.c",
+        "rect_compat.S",
+    ],
     compile_multilib: "64",
 }
