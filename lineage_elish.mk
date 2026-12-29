@@ -11,7 +11,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 # MiuiCamera replaces Aperture.
 PRODUCT_NO_CAMERA := true
 
-# Inherit Evolution X tablet configuration.
+# Inherit Synkaeon tablet configuration.
 $(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
 PRODUCT_CHARACTERISTICS := tablet
@@ -19,7 +19,7 @@ PRODUCT_CHARACTERISTICS := tablet
 # Inherit from elish device
 $(call inherit-product, device/xiaomi/elish/device.mk)
 
-# Evolution X
+# Optional platform features
 TARGET_DISABLE_EPPE := true
 TARGET_SUPPORTS_QUICK_TAP := false
 
