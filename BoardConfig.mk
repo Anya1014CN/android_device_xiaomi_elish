@@ -21,6 +21,9 @@ TARGET_KERNEL_CONFIG += vendor/xiaomi/elish.config
 # OTA assert
 TARGET_OTA_ASSERT_DEVICE := elish
 
+# Leave room for ext4 metadata when sizing the dynamic product image.
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 67108864
+
 # Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
