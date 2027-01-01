@@ -25,7 +25,6 @@ import android.util.Log;
 
 import java.util.List;
 
-import org.lineageos.pad_parts.button.ButtonUtils;
 import org.lineageos.pad_parts.utils.SettingsUtils;
 
 import static com.android.settingslib.drawer.SwitchesProvider.EXTRA_SWITCH_CHECKED_STATE;
@@ -42,8 +41,6 @@ public class SettingsProvider extends ContentProvider {
 
     private static final boolean DEBUG = true;
     private static final String TAG = "SettingsProvider";
-
-    private static final String KEY_BUTTON = "button";
 
     @Override
     public Bundle call(String method, String uri, Bundle extras) {
@@ -70,9 +67,7 @@ public class SettingsProvider extends ContentProvider {
 
     private Bundle handleDynamicSummaryCall(String key) {
         String summary = null;
-        if (KEY_BUTTON.equals(key)) {
-            summary = ButtonUtils.getButtonSettingsSummary(getContext());
-        } else if (SettingsUtils.isValidSwitchKey(key)) {
+        if (SettingsUtils.isValidSwitchKey(key)) {
             boolean enabled = SettingsUtils.isSettingEnabled(getContext(), key);
             summary = getContext().getString(
                     enabled ? R.string.summary_enabled : R.string.summary_disabled);

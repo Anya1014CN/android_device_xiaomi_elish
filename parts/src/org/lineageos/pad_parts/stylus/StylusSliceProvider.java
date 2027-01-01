@@ -16,22 +16,14 @@
 
 package org.lineageos.pad_parts.stylus;
 
-import android.app.PendingIntent;
-import android.content.Intent;
 import android.net.Uri;
 import android.os.StrictMode;
 import android.util.Log;
 
-import androidx.core.graphics.drawable.IconCompat;
 import androidx.slice.Slice;
 import androidx.slice.SliceProvider;
-import androidx.slice.builders.SliceAction;
 import androidx.slice.builders.ListBuilder;
 
-import com.android.settingslib.drawer.TileUtils;
-
-import org.lineageos.pad_parts.button.ButtonSettingsActivity;
-import org.lineageos.pad_parts.button.ButtonUtils;
 import org.lineageos.pad_parts.R;
 
 public class StylusSliceProvider extends SliceProvider {
@@ -54,11 +46,6 @@ public class StylusSliceProvider extends SliceProvider {
 
         ListBuilder listBuilder = new ListBuilder(getContext(), sliceUri, ListBuilder.INFINITY);
 
-        ListBuilder.RowBuilder buttonSettingBuilder = createButtonSettingBuilder();
-        if (buttonSettingBuilder != null) {
-            listBuilder.addRow(buttonSettingBuilder);
-        }
-
         ListBuilder.RowBuilder hardwareVersionBuilder = createHardwareVersionBuilder();
         if (hardwareVersionBuilder != null) {
             listBuilder.addRow(hardwareVersionBuilder);
@@ -66,23 +53,6 @@ public class StylusSliceProvider extends SliceProvider {
 
         StrictMode.setThreadPolicy(oldPolicy);
         return listBuilder.build();
-    }
-
-    private ListBuilder.RowBuilder createButtonSettingBuilder() {
-        if (getContext() == null
-                || !ButtonUtils.isButtonSettingsActivityEnabled(getContext())) {
-            return null;
-        }
-
-        Intent intent = new Intent(getContext(), ButtonSettingsActivity.class);
-        intent.setAction(TileUtils.IA_SETTINGS_ACTION);
-        PendingIntent pendingIntent = PendingIntent.getActivity(
-                getContext(), 0, intent, PendingIntent.FLAG_IMMUTABLE);
-
-        return new ListBuilder.RowBuilder()
-                .setTitle(getContext().getString(R.string.stylus_button_title))
-                .setSubtitle(ButtonUtils.getStylusButtonConfigSummary(getContext()))
-                .setPrimaryAction(createSliceAction(pendingIntent, R.drawable.ic_settings_buttons));
     }
 
     private ListBuilder.RowBuilder createHardwareVersionBuilder() {
@@ -100,15 +70,5 @@ public class StylusSliceProvider extends SliceProvider {
         return new ListBuilder.RowBuilder()
                 .setTitle(getContext().getString(R.string.stylus_hardware_version_title))
                 .setSubtitle(versionName);
-    }
-
-    private SliceAction createSliceAction(PendingIntent pendingIntent, int iconResId) {
-        if (getContext() == null) {
-            return null;
-        }
-
-        return SliceAction.create(pendingIntent,
-                IconCompat.createWithResource(getContext(), iconResId),
-                ListBuilder.ICON_IMAGE, getContext().getString(R.string.app_name));
     }
 }
