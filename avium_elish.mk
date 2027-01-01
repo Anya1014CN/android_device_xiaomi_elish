@@ -8,6 +8,19 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 
+# Device & Maintainer info
+AVIUM_MAINTAINER := Anya1014
+AVIUM_SETTINGS_SOC_MODEL_NAME := Qualcomm Snapdragon 870
+AVIUM_SETTINGS_DEVICE_CODENAME := Xiaomi Pad 5 Pro
+
+# Build options
+AVIUM_VERSION_APPEND_TIME_OF_DAY := false
+TARGET_INCLUDE_GOOGLEIME := true
+TARGET_GOOGLEIME_OVERRIDE_IME := false
+
+# System tweaks
+TARGET_FORCE_ENABLE_BLUR := true
+
 # Inherit the Avium Wi-Fi tablet configuration.
 $(call inherit-product, vendor/avium/config/common_full_tablet_wifionly.mk)
 
