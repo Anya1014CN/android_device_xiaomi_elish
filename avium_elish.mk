@@ -8,18 +8,15 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 
-# MiuiCamera replaces Aperture.
-PRODUCT_NO_CAMERA := true
-
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
+# Inherit the Avium Wi-Fi tablet configuration.
+$(call inherit-product, vendor/avium/config/common_full_tablet_wifionly.mk)
 
 PRODUCT_CHARACTERISTICS := tablet
 
 # Inherit from elish device
 $(call inherit-product, device/xiaomi/elish/device.mk)
 
-PRODUCT_NAME := lineage_elish
+PRODUCT_NAME := avium_elish
 PRODUCT_DEVICE := elish
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Xiaomi

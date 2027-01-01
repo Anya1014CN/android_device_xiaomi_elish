@@ -5,4 +5,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_elish.mk
+    $(LOCAL_DIR)/avium_elish.mk
